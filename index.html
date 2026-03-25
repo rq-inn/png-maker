@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>透過PNGメーカー</title>
+  <meta name="theme-color" content="#1f8f6a">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./image/icon-64.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="mobileUnsupported" class="mobile-unsupported hidden" aria-live="polite">
+    <p>This app is not supported on iOS or Android.</p>
+  </div>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand-row">
+        <h1 class="app-title">
+          <img id="appTitleIcon" class="app-title-icon" src="./image/icon-192.png" alt="" aria-hidden="true">
+          <span id="appTitle">透過PNGメーカー</span>
+        </h1>
+        <select id="languageSelect" class="language-select" aria-label="Language"></select>
+      </div>
+      <div class="toolbar-row">
+        <label class="file-button">
+          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+          <span id="loadLabel">Load</span>
+        </label>
+        <button id="undoButton" type="button">Undo</button>
+        <button id="rotateButton" type="button">Rotate90</button>
+        <button id="flipButton" type="button">Flip</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar left-sidebar">
+        <section class="panel compact-panel">
+          <label class="control-block" for="modeEyedropperButton">
+            <button id="modeEyedropperButton" type="button" data-mode="eyedropper" class="mode-button is-active">Eyedropper</button>
+          </label>
+
+          <div class="control-block">
+            <div id="eyedropperScopeGroup" class="scope-toggle-group" aria-label="Eyedropper erase scope">
+              <button id="eyedropperScopeAllButton" type="button" class="scope-toggle-button" data-eyedropper-scope="all">All</button>
+              <button id="eyedropperScopeContiguousButton" type="button" class="scope-toggle-button" data-eyedropper-scope="contiguous">Contiguous</button>
+            </div>
+          </div>
+
+          <label class="control-block" for="toleranceRange">
+            <span class="control-heading">
+              <span id="toleranceLabel">Tolerance</span>
+              <strong id="toleranceValue">30</strong>
+            </span>
+            <input id="toleranceRange" type="range" min="0" max="765" value="30">
+          </label>
+        </section>
+
+        <section class="panel compact-panel">
+          <label class="control-block" for="modeEraserButton">
+            <button id="modeEraserButton" type="button" data-mode="eraser" class="mode-button">Eraser</button>
+          </label>
+
+          <label class="control-block" for="eraserTypeSelect">
+            <select id="eraserTypeSelect">
+              <option value="circle" id="eraserTypeCircleOption">Type O</option>
+              <option value="square" id="eraserTypeSquareOption">Type []</option>
+            </select>
+          </label>
+
+          <label class="control-block" for="eraserRange">
+            <span class="control-heading">
+              <span id="eraserLabel">Size</span>
+              <strong id="eraserValue">20</strong>
+            </span>
+            <input id="eraserRange" type="range" min="4" max="200" value="20">
+          </label>
+        </section>
+
+        <section class="panel compact-panel">
+          <button id="contractEdgeButton" type="button" class="sidebar-action-button">Contract Edge</button>
+        </section>
+
+        <section class="panel compact-panel">
+          <label class="control-block" for="modeCircleMaskButton">
+            <button id="modeCircleMaskButton" type="button" data-mode="circle_mask" class="mode-button">CircleMask</button>
+          </label>
+
+          <label class="control-block" for="modeRectMaskButton">
+            <button id="modeRectMaskButton" type="button" data-mode="rect_mask" class="mode-button">RectMask</button>
+          </label>
+        </section>
+
+        <section class="panel compact-panel">
+          <div id="checkerboardThemeGroup" class="checkerboard-theme-group" aria-label="Transparency display color">
+            <button id="checkerboardThemeLight" type="button" class="checkerboard-theme-button" data-checkerboard-theme="light" aria-label="Light transparency preview"></button>
+            <button id="checkerboardThemeMid" type="button" class="checkerboard-theme-button" data-checkerboard-theme="mid" aria-label="Medium transparency preview"></button>
+            <button id="checkerboardThemeDark" type="button" class="checkerboard-theme-button" data-checkerboard-theme="dark" aria-label="Dark transparency preview"></button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-stack">
+          <div id="canvasContainer" class="canvas-container">
+            <div id="canvasStage" class="canvas-stage">
+              <canvas id="checkerboardCanvas" class="checkerboard-layer"></canvas>
+              <canvas id="imageCanvas" class="image-layer"></canvas>
+              <canvas id="overlayCanvas" class="overlay-layer"></canvas>
+              <div id="emptyState" class="empty-state">
+                <span id="emptyStateMessage"></span>
+              </div>
+              <div id="dropOverlay" class="drop-overlay hidden" aria-hidden="true">
+                <span id="dropOverlayMessage"></span>
+              </div>
+              <div id="cropHud" class="crop-hud hidden">
+                <span id="cropModeLabel">Crop</span>
+                <button id="cropApplyButton" type="button" class="camera-button" aria-label="Back">Back</button>
+              </div>
+            </div>
+          </div>
+          <div class="statusbar workspace-statusbar">
+            <span id="statusMessage">Ready</span>
+            <span id="zoomStatus">Zoom: 100%</span>
+            <span id="imageInfo">No image</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar right-sidebar">
+        <section class="panel compact-panel">
+          <button id="cropModeButton" type="button" data-mode="crop" class="sidebar-action-button crop-mode-button">Crop</button>
+
+          <label class="control-block" for="cropRatioSelect">
+            <span id="cropRatioLabel">Crop Ratio</span>
+            <select id="cropRatioSelect">
+              <option value="1:1">1:1</option>
+              <option value="1:1.414">1:1.414</option>
+              <option value="1.414:1">1.414:1</option>
+            </select>
+          </label>
+
+          <label class="control-block" for="exportSizeSelect">
+            <span id="exportLabel">Export Size</span>
+            <select id="exportSizeSelect">
+              <option value="64">64</option>
+              <option value="128">128</option>
+              <option value="192">192</option>
+              <option value="256">256</option>
+              <option value="512" selected>512</option>
+              <option value="1024">1024</option>
+              <option value="2048">2048</option>
+              <option value="4096">4096</option>
+            </select>
+          </label>
+
+          <button id="saveButton" type="button" class="sidebar-save-button">Save</button>
+        </section>
+
+        <section class="panel compact-panel">
+          <h2 id="hintTitle">Hint</h2>
+          <ul class="hint-list">
+            <li id="hintWheel">Wheel: Zoom</li>
+            <li id="hintShift">Shift: Fix circle/square</li>
+            <li id="hintUndo">Ctrl+Z: Undo</li>
+            <li id="hintCrop">Crop mode: drag image, wheel to scale, camera to apply</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+    <a
+      class="corner-logo-link"
+      href="https://rq-inn.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="RQ-inn"
+    >
+      <img class="corner-logo-image" src="./image/logo.png" alt="RQ-inn logo">
+    </a>
+  </div>
+
+  <script src="./js/state.js"></script>
+  <script src="./js/canvas_view.js"></script>
+  <script src="./js/undo.js"></script>
+  <script src="./js/image_loader.js"></script>
+  <script src="./js/bg_remove.js"></script>
+  <script src="./js/eraser.js"></script>
+  <script src="./js/contract_edge.js"></script>
+  <script src="./js/shape_mask.js"></script>
+  <script src="./js/transform.js"></script>
+  <script src="./js/cropper.js"></script>
+  <script src="./js/exporter.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+key,name_L1,name_L2,name_L3
+APP_TITLE,Transparent PNG Maker,透過PNGメーカー,透明PNG製作器
+LOAD,Load,読込,載入
+UNDO,Undo,戻る,復原
+ROTATE90,Rotate90,90度回転,旋轉90度
+FLIP,Flip,反転,左右翻轉
+SAVE,Save 📷,保存📷,保存📷
+SAVE_CONFIRM,Save 📸,保存📸,保存📸
+MODE,Mode,モード,模式
+ADJUST,Adjust,調整,調整
+HINT,Hint,ヒント,提示
+EYEDROPPER,Eyedropper,スポイト削除,吸管去背
+ERASER,Eraser,消しゴム,橡皮擦
+CIRCLE_MASK,CircleMask,円外側削除,圓形外側刪除
+RECT_MASK,RectMask,矩形外側削除,矩形外側刪除
+CROP,Crop,切り抜き,裁切
+TOLERANCE,Tolerance,許容差,容差
+ERASER_SIZE,EraserSize,消しゴムサイズ,橡皮擦大小
+EXPORT_SIZE,Export Size,保存サイズ,輸出尺寸
+CROP_RATIO,Crop Ratio,切り抜き比率,裁切比例
+HINT_WHEEL,Wheel: Zoom,ホイール: ズーム,滾輪: 縮放
+HINT_SHIFT,Shift: Fix circle/square,Shift: 正円/正方形固定,Shift: 固定正圓/正方形
+HINT_UNDO,Ctrl+Z: Undo,Ctrl+Z: Undo,Ctrl+Z: 復原
+HINT_CROP,"Crop mode: drag image, wheel to scale, camera to apply",切り抜き: 画像ドラッグ・ホイール拡縮・カメラで確定,裁切: 拖曳圖片・滾輪縮放・相機確認
+DROP_IMAGE,Drag image here,ここにドロップしてください,將圖片拖曳到此處
+READY,Ready,準備完了,準備完成
+NO_IMAGE,No image,画像なし,沒有圖片
+LOADED,Loaded:,読込完了:,載入完成:
+STATUS_UNDO,Undone,元に戻しました,已復原
+STATUS_REMOVED,Background removed,背景削除しました,已去除背景
+STATUS_ERASE,Erased,消去しました,已擦除
+STATUS_MASK,Masked outside selection,選択外を削除しました,已刪除選取範圍外
+STATUS_ROTATE,Rotated 90 degrees,90度回転しました,已旋轉90度
+STATUS_FLIP,Flipped horizontally,左右反転しました,已左右翻轉
+STATUS_CROP,Cropped,切り抜きました,已裁切
+STATUS_SAVE,Saved PNG,PNGを書き出しました,已輸出PNG
+STATUS_SAVE_MODE,Adjust image inside the frame,保存枠の中で画像を調整してください,請在保存框內調整圖片
+STATUS_NO_IMAGE,Load an image first,先に画像を読み込んでください,請先載入圖片
+STATUS_INVALID_FILE,Only jpg/jpeg/png are supported,jpg/jpeg/png のみ対応です,僅支援 jpg/jpeg/png
+STATUS_CROP_MODE,Crop mode enabled,切り抜きモードを開始しました,已開始裁切模式
+LANGUAGE,Language,言語,語言
+CROP_LABEL,Crop,切り抜き,裁切
+CONTRACT_EDGE,Contract Edge,エッジ縮小,邊緣收縮
+STATUS_CONTRACT_EDGE,Edge contracted,エッジを縮小しました,已收縮邊緣
